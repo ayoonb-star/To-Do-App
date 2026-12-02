@@ -11,9 +11,9 @@ export const STATUS_LABELS: Record<TodoStatus, string> = {
 };
 
 export const STATUS_COLORS: Record<TodoStatus, string> = {
-  todo: '#64748b',
-  in_progress: '#d97706',
-  done: '#16a34a',
+  todo: '#edf2eb',
+  in_progress: '#e5a945',
+  done: '#355b43',
 };
 
 export type Todo = {
@@ -36,6 +36,7 @@ type TodoContextValue = {
   createTodo: (input: TodoInput) => Todo;
   updateTodo: (id: string, patch: Partial<TodoInput>) => void;
   deleteTodo: (id: string) => void;
+  clearCompleted: () => void;
 };
 
 const TodoContext = createContext<TodoContextValue | null>(null);
@@ -78,8 +79,14 @@ export function TodoProvider({ children }: PropsWithChildren) {
     setTodos((prev) => prev.filter((t) => t.id !== id));
   };
 
+  const clearCompleted = () => {
+    setTodos((prev) => prev.filter((todo) => todo.status !== 'done'));
+  };
+
   return (
-    <TodoContext value={{ todos, isLoading, getTodo, createTodo, updateTodo, deleteTodo }}>
+    <TodoContext
+      value={{ todos, isLoading, getTodo, createTodo, updateTodo, deleteTodo, clearCompleted }}
+    >
       {children}
     </TodoContext>
   );

@@ -31,7 +31,14 @@ function RootNavigator() {
   const isLoggedIn = user !== null;
 
   return (
-    <Stack screenOptions={{ contentStyle: { backgroundColor: '#f1f5f9' } }}>
+    <Stack
+      screenOptions={{
+        contentStyle: { backgroundColor: '#f5f4f0' },
+        headerStyle: { backgroundColor: '#f5f4f0' },
+        headerTintColor: '#355b43',
+        headerTitleStyle: { color: '#27392c', fontWeight: '700' },
+      }}
+    >
       <Stack.Protected guard={!isLoggedIn}>
         <Stack.Screen name="login" options={{ headerShown: false }} />
       </Stack.Protected>

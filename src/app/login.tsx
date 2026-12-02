@@ -28,8 +28,18 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.card}>
-        <Text style={styles.title}>Todo App</Text>
-        <Text style={styles.subtitle}>Sign in to continue</Text>
+        <View style={styles.brand}>
+          <View style={styles.brandMark}>
+            <Text style={styles.brandCheck}>✓</Text>
+          </View>
+          <Text style={styles.brandName}>daylist</Text>
+        </View>
+        <Text style={styles.eyebrow}>A FRESH START</Text>
+        <Text style={styles.title}>
+          Make room for{'\n'}
+          <Text style={styles.titleAccent}>what matters.</Text>
+        </Text>
+        <Text style={styles.subtitle}>Sign in to get a little more focused.</Text>
 
         <TextInput
           value={username}
@@ -38,6 +48,7 @@ export default function LoginScreen() {
             setError(null);
           }}
           placeholder="Username"
+          placeholderTextColor="#a0a49e"
           autoCapitalize="none"
           autoCorrect={false}
           style={styles.input}
@@ -50,6 +61,7 @@ export default function LoginScreen() {
             setError(null);
           }}
           placeholder="Password"
+          placeholderTextColor="#a0a49e"
           secureTextEntry
           onSubmitEditing={submit}
           style={styles.input}
@@ -71,33 +83,55 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#f1f5f9' },
+  screen: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#f5f4f0' },
   card: {
     backgroundColor: '#fff',
-    borderRadius: 16,
-    padding: 24,
+    borderRadius: 18,
+    padding: 28,
     gap: 12,
     width: '100%',
-    maxWidth: 420,
+    maxWidth: 460,
     alignSelf: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(43, 61, 43, 0.06)',
+    shadowColor: '#30392b',
+    shadowOpacity: 0.07,
+    shadowRadius: 22,
+    shadowOffset: { width: 0, height: 12 },
+    elevation: 2,
   },
-  title: { fontSize: 28, fontWeight: '800', color: '#0f172a' },
-  subtitle: { color: '#64748b', marginBottom: 8 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 9 },
+  brandMark: {
+    width: 27,
+    height: 27,
+    borderRadius: 9,
+    backgroundColor: '#355b43',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  brandCheck: { color: '#fff', fontSize: 17, fontWeight: '700' },
+  brandName: { color: '#27392c', fontSize: 19, fontWeight: '800', letterSpacing: -0.8 },
+  eyebrow: { color: '#718574', fontSize: 10, fontWeight: '700', letterSpacing: 1.5 },
+  title: { fontSize: 31, fontWeight: '700', color: '#202820', letterSpacing: -1.3, lineHeight: 38 },
+  titleAccent: { color: '#355b43' },
+  subtitle: { color: '#898f87', marginBottom: 8, fontSize: 13 },
   input: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 8,
+    borderColor: '#e8ebe5',
+    borderRadius: 9,
     padding: 12,
-    fontSize: 16,
+    fontSize: 14,
+    color: '#202820',
+    backgroundColor: '#fcfcfa',
   },
-  error: { color: '#dc2626' },
+  error: { color: '#a34d48', fontSize: 12 },
   button: {
-    backgroundColor: '#2563eb',
-    borderRadius: 8,
+    backgroundColor: '#355b43',
+    borderRadius: 9,
     padding: 14,
     alignItems: 'center',
     marginTop: 4,
   },
-  buttonText: { color: '#fff', fontWeight: '700', fontSize: 16 },
-  hint: { color: '#94a3b8', fontSize: 12, textAlign: 'center', marginTop: 4 },
+  buttonText: { color: '#fff', fontWeight: '700', fontSize: 14 },
+  hint: { color: '#9a9f98', fontSize: 11, textAlign: 'center', marginTop: 4 },
 });
